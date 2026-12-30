@@ -1,0 +1,20 @@
+// Two machines, head to head.
+import { $, DECKS, esc, find, img, picks, spec, text } from '../ui.js';
+import { SIZES } from '../data/sizes.js';
+export function compare(view, kind, a, b) {
+  if (!DECKS[kind]?.stats) kind = 'jets'; const d = DECKS[kind], P = picks[kind]; const A = find(kind, a) || find(kind, P[0]) || d.cards[0], B = find(kind, b) || find(kind, P[1]) || d.cards.find((c) => c !== A);
+  const opt = (v) => d.cards.slice().sort((x, y) => x.name.localeCompare(y.name)).map((c) => `<option value="${c.id}"${c.id === v.id ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+  const row = (s) => { const x = A.stats[s.key], y = B.stats[s.key], w = (x ?? -1) > (y ?? -1) ? 'l' : (y ?? -1) > (x ?? -1) ? 'r' : '', hi = Math.max(x || 0, y || 0) || 1; return `<div class="tr"><div class="w l${w === 'l' ? ' win' : ''}"><b>${text(x, s.unit)}</b><span class="bar"><i style="width:${(x || 0) / hi * 100}%"></i></span></div><div class="n">${esc(s.label)}</div><div class="w${w === 'r' ? ' win' : ''}"><b>${text(y, s.unit)}</b><span class="bar"><i style="width:${(y || 0) / hi * 100}%"></i></span></div></div>`; };
+  const txt = (l, x, y) => `<div class="tr txt"><div class="w l"><b>${esc(x)}</b></div><div class="n">${l}</div><div class="w"><b>${esc(y)}</b></div></div>`;
+  const wins = d.stats.reduce((n, s) => { const x = A.stats[s.key] ?? -1, y = B.stats[s.key] ?? -1; if (x > y) n[0]++; if (y > x) n[1]++; return n; }, [0, 0]);
+  const fig = (c, big, vh) => { const [l, w] = SIZES[c.id], h = kind === 'rockets' ? c.stats.height : l; return `<figure><img src="img/scale/${c.id}.webp" alt="" style="height:calc(${vh} * ${(h / big).toFixed(4)});width:auto;aspect-ratio:${w}/${l}"><figcaption>${esc(c.name)}<br>${text(Math.round(h * 10) / 10, 'm')} ${kind === 'rockets' ? 'tall' : 'long'}</figcaption></figure>`; };
+  const hs = [A, B].map((c) => (kind === 'rockets' ? c.stats.height : SIZES[c.id][0])), wd = [A, B].map((c, i) => SIZES[c.id][1] * hs[i] / SIZES[c.id][0]), big = Math.max(...hs, (wd[0] + wd[1]) * .62);
+  view.innerHTML = `<div class="intro"><h1>Compare</h1><p>${wins[0] === wins[1] ? 'Even on the numbers.' : `${esc((wins[0] > wins[1] ? A : B).name)} leads on ${Math.max(...wins)} of ${d.stats.length}.`} A bigger number is not always better: more weight is a cost as well as a boast.</p></div>
+    <div class="tools"><div class="seg" role="group" aria-label="Deck"><a href="#compare-jets" aria-current="${kind === 'jets'}">Jets</a><a href="#compare-rockets" aria-current="${kind === 'rockets'}">Rockets</a></div><button type="button" class="btn ghost" id="sw">Swap sides</button><button type="button" class="btn ghost" id="rnd">Surprise me</button></div>
+    <div class="duel"><div class="side a"><select id="a" aria-label="Left machine">${opt(A)}</select><a href="#${kind}-${A.id}"><img class="big" src="${img(A.id)}" alt="${esc(A.name)}" width="1200" height="860"></a></div><div class="side b"><select id="b" aria-label="Right machine">${opt(B)}</select><a href="#${kind}-${B.id}"><img class="big" src="${img(B.id)}" alt="${esc(B.name)}" width="1200" height="860"></a></div>
+      <div class="tug">${d.stats.map(row).join('')}${txt('First flight', A.year, B.year)}${txt('Status', A.status, B.status)}${txt('Engines', A.info.engines, B.info.engines)}${kind === 'jets' ? txt('Built', A.info.built, B.info.built) : txt('Flights', A.info.flights, B.info.flights)}</div></div>
+    <div class="same"><h2>At the same scale</h2><p>${kind === 'jets' ? 'Seen from above.' : 'Standing on the same pad.'}</p><div class="pair">${fig(A, big, 'min(60vh, 440px, 78vw)')}${fig(B, big, 'min(60vh, 440px, 78vw)')}</div></div>`;
+  const to = (x, y) => { location.hash = `#compare-${kind}-${x}-${y}`; };
+  $('#a').onchange = $('#b').onchange = () => to($('#a').value, $('#b').value); $('#sw').onclick = () => to(B.id, A.id);
+  $('#rnd').onclick = () => { const x = d.cards[Math.floor(Math.random() * d.cards.length)], r = d.cards.filter((c) => c !== x); to(x.id, r[Math.floor(Math.random() * r.length)].id); };
+}

@@ -1,0 +1,22 @@
+{
+  "falconheavy": {"roll": -60},
+  "sls": {"roll": -60},
+  "ariane5": {"roll": -60},
+  "deltaivh": {"roll": -60},
+  "lvm3": {"roll": -60},
+  "shuttle": {"roll": 35},
+  "energia": {"roll": 40},
+  "starship": {"roll": -70, "pitch": 42, "yaw": 218, "lens": 30, "el": 0},
+  "natter": {"pitch": 40, "yaw": 228, "az": 0, "el": -2, "lens": 34, "roll": 0},
+  "ingenuity": {"pitch": 0, "yaw": 0, "roll": 0, "az": -30, "el": 20, "lens": 50},
+  "avrocar": {"pitch": 6, "yaw": 0, "roll": 16, "az": -40, "el": 24},
+  "helios": {"pitch": 6, "yaw": 0, "roll": 10, "az": -42, "el": 40, "lens": 60},
+  "albatross": {"pitch": 2, "yaw": 0, "roll": 8, "az": -38, "el": 18, "lens": 60},
+  "b2": {"pitch": 8, "yaw": 0, "roll": 14, "az": -58, "el": 26, "lens": 45},
+  "u2s": {"pitch": 6, "yaw": 0, "roll": 16, "az": -40, "el": 20, "lens": 40},
+  "concorde": {"pitch": 8, "yaw": 0, "roll": 26, "az": -46, "el": 22, "lens": 36},
+  "sr71": {"pitch": 8, "yaw": 0, "roll": 24, "az": -46, "el": 22, "lens": 36},
+  "h4": {"pitch": 5, "yaw": 0, "roll": 10, "az": -46, "el": 16, "lens": 45},
+  "falcon9": {"yaw": 226, "lens": 30},
+  "newglenn": {"yaw": 224, "lens": 30, "roll": 30}
+}
